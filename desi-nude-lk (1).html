@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESI NUDE LK - Exclusive Content Gallery</title>
+    <meta name="description" content="DESI NUDE LK - Explore exclusive beautiful content with our modern media gallery platform.">
+    <meta name="theme-color" content="#000000">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #000000, #0d3d1a, #000000);
+            color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-pulse-1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 384px;
+            height: 384px;
+            background: radial-gradient(circle, rgba(74, 222, 128, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .bg-pulse-2 {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 384px;
+            height: 384px;
+            background: radial-gradient(circle, rgba(74, 222, 128, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite 1s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.3);
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.875rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #4ade80, #22c55e, #16a34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(74, 222, 128, 0.3), 0 0 40px rgba(74, 222, 128, 0.1);
+            letter-spacing: 0.05em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .fb-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(34, 197, 94, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .fb-button:hover {
+            background: rgba(34, 197, 94, 0.7);
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+            border-color: rgba(74, 222, 128, 0.6);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 32rem;
+            margin: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(74, 222, 128, 0.5);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(74, 222, 128, 0.2);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .warning-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .warning-icon svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        .modal-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #4ade80, #22c55e, #16a34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            color: rgba(74, 222, 128, 0.9);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .modal-text {
+            text-align: center;
+            color: rgba(34, 197, 94, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .warning-box {
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: rgba(74, 222, 128, 0.7);
+            font-size: 0.875rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-decline {
+            background: rgba(220, 38, 38, 0.5);
+            color: white;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+        }
+
+        .btn-decline:hover {
+            background: rgba(220, 38, 38, 0.7);
+            border-color: rgba(239, 68, 68, 0.8);
+        }
+
+        .btn-confirm {
+            background: rgba(34, 197, 94, 0.5);
+            color: white;
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.2);
+        }
+
+        .btn-confirm:hover {
+            background: rgba(34, 197, 94, 0.7);
+            border-color: rgba(74, 222, 128, 0.8);
+            box-shadow: 0 0 30px rgba(74, 222, 128, 0.4);
+        }
+
+        .modal-footer {
+            text-align: center;
+            color: rgba(74, 222, 128, 0.5);
+            font-size: 0.75rem;
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-title p {
+            font-size: 1.125rem;
+            color: rgba(74, 222, 128, 0.8);
+        }
+
+        /* Media Grid */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .media-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        .media-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            backdrop-filter: blur(4px);
+            group: true;
+        }
+
+        .media-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(74, 222, 128, 0.4);
+            border-color: rgba(74, 222, 128, 0.6);
+        }
+
+        .media-thumbnail {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .media-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .media-card:hover .media-thumbnail img {
+            transform: scale(1.1);
+        }
+
+        .media-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-card:hover .media-overlay {
+            opacity: 1;
+        }
+
+        .play-button {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px -5px rgba(74, 222, 128, 0.5);
+        }
+
+        .play-button svg {
+            width: 32px;
+            height: 32px;
+            color: white;
+            margin-left: 4px;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 0.75rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(74, 222, 128, 0.9);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .media-info {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 1rem;
+            border-top: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .media-title {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.25rem;
+            transition: color 0.3s;
+        }
+
+        .media-card:hover .media-title {
+            color: rgba(74, 222, 128, 0.9);
+        }
+
+        .media-type {
+            font-size: 0.75rem;
+            color: rgba(74, 222, 128, 0.6);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pagination-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            background: rgba(34, 197, 94, 0.4);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: rgba(34, 197, 94, 0.6);
+            border-color: rgba(74, 222, 128, 0.6);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .pagination-btn.active {
+            background: rgba(34, 197, 94, 0.7);
+            color: white;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+            border-color: rgba(74, 222, 128, 0.6);
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            width: 100%;
+            max-width: 56rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -3rem;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: rgba(34, 197, 94, 0.5);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-radius: 0.5rem;
+            color: rgba(74, 222, 128, 0.9);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(34, 197, 94, 0.7);
+            color: white;
+        }
+
+        .lightbox-container {
+            overflow: hidden;
+            border-radius: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 20px 25px -5px rgba(74, 222, 128, 0.3);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            backdrop-filter: blur(4px);
+        }
+
+        .lightbox-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: black;
+        }
+
+        .lightbox-info {
+            border-top: 1px solid rgba(74, 222, 128, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 1.5rem;
+        }
+
+        .lightbox-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .lightbox-details {
+            color: rgba(74, 222, 128, 0.8);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(74, 222, 128, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 2rem 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-container {
+                flex-direction: row;
+            }
+        }
+
+        .footer-text {
+            color: rgba(74, 222, 128, 0.6);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(74, 222, 128, 0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: rgba(74, 222, 128, 0.9);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header-container {
+                padding: 0.75rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .fb-button {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.75rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.875rem;
+            }
+
+            main {
+                padding: 1.5rem 0.5rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .lightbox-close {
+                top: -2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="bg-pulse-1"></div>
+        <div class="bg-pulse-2"></div>
+    </div>
+
+    <!-- Age Verification Modal -->
+    <div id="ageModal" class="modal active">
+        <div class="modal-content">
+            <div class="warning-icon">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                </svg>
+            </div>
+            <h1 class="modal-title">18+ WARNING</h1>
+            <p class="modal-subtitle">ADULT CONTENT</p>
+            <p class="modal-text">This website contains adult content and is intended for users 18 years of age or older. By entering this site, you confirm that you are at least 18 years old and agree to our terms and conditions.</p>
+            <div class="warning-box">
+                ⚠️ This site contains explicit content. Parental discretion is advised.
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-decline" onclick="declineAge()">I'm Under 18</button>
+                <button class="modal-btn btn-confirm" onclick="confirmAge()">I'm 18+</button>
+            </div>
+            <div class="modal-footer">© 2026 DESI NUDE LK. All rights reserved.</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <h1 class="logo">DESI NUDE LK</h1>
+            <a href="https://www.facebook.com" target="_blank" class="fb-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                <span>Follow</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="section-title">
+            <h2>Latest Content</h2>
+            <p id="pageInfo">Explore our exclusive collection of beautiful content</p>
+        </div>
+
+        <div class="media-grid" id="mediaGrid"></div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="pagination-btn" onclick="previousPage()" id="prevBtn">←</button>
+            <div id="pageNumbers"></div>
+            <button class="pagination-btn" onclick="nextPage()" id="nextBtn">→</button>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+            <div class="lightbox-container">
+                <img id="lightboxImage" class="lightbox-image" src="" alt="">
+                <div class="lightbox-info">
+                    <div class="lightbox-title" id="lightboxTitle"></div>
+                    <div class="lightbox-details" id="lightboxDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-text">© 2026 DESI NUDE LK. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://www.facebook.com" target="_blank">Facebook</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============ CONFIGURATION ============
+        // EDIT THIS SECTION TO ADD YOUR IMAGES AND VIDEOS
+        const mediaItems = [
+            {
+                id: 1,
+                title: "Desi Beauty 1",
+                thumbnail: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=300&fit=crop",
+                type: "image",
+            },
+            {
+                id: 2,
+                title: "Desi Beauty 2",
+                thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
+                type: "video",
+                duration: "3:45",
+            },
+            {
+                id: 3,
+                title: "Desi Beauty 3",
+                thumbnail: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=300&fit=crop",
+                type: "image",
+            },
+            {
+                id: 4,
+                title: "Desi Beauty 4",
+                thumbnail: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=300&fit=crop",
+                type: "video",
+                duration: "4:20",
+            },
+            {
+                id: 5,
+                title: "Desi Beauty 5",
+                thumbnail: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=300&fit=crop",
+                type: "image",
+            },
+            {
+                id: 6,
+                title: "Desi Beauty 6",
+                thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
+                type: "video",
+                duration: "5:10",
+            },
+            {
+                id: 7,
+                title: "Desi Beauty 7",
+                thumbnail: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=300&fit=crop",
+                type: "image",
+            },
+            {
+                id: 8,
+                title: "Desi Beauty 8",
+                thumbnail: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=300&fit=crop",
+                type: "video",
+                duration: "3:30",
+            },
+            {
+                id: 9,
+                title: "Desi Beauty 9",
+                thumbnail: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=300&fit=crop",
+                type: "image",
+            },
+            {
+                id: 10,
+                title: "Desi Beauty 10",
+                thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
+                type: "video",
+                duration: "4:45",
+            },
+            {
+                id: 11,
+                title: "Desi Beauty 11",
+                thumbnail: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=300&fit=crop",
+                type: "image",
+            },
+            {
+                id: 12,
+                title: "Desi Beauty 12",
+                thumbnail: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=300&fit=crop",
+                type: "video",
+                duration: "6:15",
+            },
+        ];
+        // ============ END CONFIGURATION ============
+
+        const ITEMS_PER_PAGE = 12;
+        let currentPage = 1;
+
+        // Age Verification
+        function confirmAge() {
+            localStorage.setItem("ageVerified18Plus", "true");
+            document.getElementById("ageModal").classList.remove("active");
+            init();
+        }
+
+        function declineAge() {
+            window.location.href = "https://www.google.com";
+        }
+
+        // Check age verification on load
+        window.addEventListener("load", function() {
+            const verified = localStorage.getItem("ageVerified18Plus");
+            if (verified === "true") {
+                document.getElementById("ageModal").classList.remove("active");
+                init();
+            }
+        });
+
+        // Initialize
+        function init() {
+            renderMediaGrid();
+            renderPagination();
+        }
+
+        // Render Media Grid
+        function renderMediaGrid() {
+            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = startIndex + ITEMS_PER_PAGE;
+            const items = mediaItems.slice(startIndex, endIndex);
+
+            const grid = document.getElementById("mediaGrid");
+            grid.innerHTML = items.map(item => `
+                <div class="media-card" onclick="openLightbox(${item.id})">
+                    <div class="media-thumbnail">
+                        <img src="${item.thumbnail}" alt="${item.title}">
+                        <div class="media-overlay">
+                            ${item.type === "video" ? `
+                                <div class="play-button">
+                                    <svg fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                            ` : `
+                                <svg class="play-button" style="background: linear-gradient(135deg, #4ade80, #22c55e); border-radius: 50%; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;" viewBox="0 0 24 24" fill="white">
+                                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                </svg>
+                            `}
+                        </div>
+                        ${item.type === "video" ? `<div class="video-duration">${item.duration}</div>` : ""}
+                    </div>
+                    <div class="media-info">
+                        <div class="media-title">${item.title}</div>
+                        <div class="media-type">${item.type === "video" ? "Video" : "Image"}</div>
+                    </div>
+                </div>
+            `).join("");
+
+            // Update page info
+            const totalPages = Math.ceil(mediaItems.length / ITEMS_PER_PAGE);
+            document.getElementById("pageInfo").textContent = `Explore our exclusive collection of beautiful content - Page ${currentPage} of ${totalPages}`;
+        }
+
+        // Render Pagination
+        function renderPagination() {
+            const totalPages = Math.ceil(mediaItems.length / ITEMS_PER_PAGE);
+            const pageNumbers = document.getElementById("pageNumbers");
+            
+            let html = "";
+            for (let i = 1; i <= totalPages; i++) {
+                if (i >= currentPage - 2 && i <= currentPage + 2) {
+                    html += `<button class="pagination-btn ${i === currentPage ? "active" : ""}" onclick="goToPage(${i})">${i}</button>`;
+                }
+            }
+            
+            pageNumbers.innerHTML = html;
+            document.getElementById("prevBtn").disabled = currentPage === 1;
+            document.getElementById("nextBtn").disabled = currentPage === totalPages;
+        }
+
+        // Pagination Functions
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderMediaGrid();
+                renderPagination();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(mediaItems.length / ITEMS_PER_PAGE);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderMediaGrid();
+                renderPagination();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderMediaGrid();
+            renderPagination();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Lightbox Functions
+        function openLightbox(id) {
+            const item = mediaItems.find(m => m.id === id);
+            if (item) {
+                document.getElementById("lightboxImage").src = item.thumbnail;
+                document.getElementById("lightboxTitle").textContent = item.title;
+                document.getElementById("lightboxDetails").textContent = `${item.type === "video" ? "Video" : "Image"} • ${item.duration || "Full Resolution"}`;
+                document.getElementById("lightbox").classList.add("active");
+            }
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("active");
+        }
+
+        // Close lightbox on background click
+        document.getElementById("lightbox").addEventListener("click", function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox on Escape key
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
